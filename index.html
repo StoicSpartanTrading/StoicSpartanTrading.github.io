@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stoic Spartan · Mindset &amp; Market Mastery</title>
 <meta name="description" content="Stoic Spartan — Mindset &amp; Market Mastery. Private trading mentorship in Technical Analysis, Risk Management and Trading Psychology with Mark.">
 
@@ -23,163 +23,629 @@
 <meta name="twitter:description" content="Stoic Spartan — Mindset &amp; Market Mastery. Private trading mentorship in Technical Analysis, Risk Management and Trading Psychology with Mark.">
 <meta name="twitter:image" content="https://stoicspartan.uk/assets/img/og-image.jpg">
 <meta name="theme-color" content="#0B0A08">
-<link rel="icon" href="assets/img/helmet-128.png">
-<link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/v2.css">
-<link rel="stylesheet" href="assets/css/hybrid.css">
+<meta name="color-scheme" content="only dark">
+<meta name="supported-color-schemes" content="only dark">
+<link rel="icon" href="assets/img/helmet-128.png?v=19">
+<link rel="preload" href="assets/fonts/cormorant-garamond-italic.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/tri/base.webp?v=19" as="image">
+<link rel="stylesheet" href="assets/css/cine.css?v=19">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="Stoic Spartan — home">
-      <img src="assets/img/helmet-128.png" alt="" width="38" height="38">
-      <span class="wordmark"><b>STOIC SPARTAN</b><small>Mindset &amp; Market Mastery</small></span>
-    </a>
-    <nav class="nav" aria-label="Main"><a href="method/index.html">Method</a><a href="mentorship/index.html">Mentorship</a><a href="academy/index.html">Academy</a><a href="performance-lab/index.html">Performance Lab</a><a href="about/index.html">About</a><a href="stories/index.html">Stories</a><a href="faq/index.html">FAQ</a></nav>
-    <div class="header-cta">
-      <a class="btn sm" href="apply/index.html">Apply for Mentorship</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
-    </div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="ribbon" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="cglow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" aria-label="Stoic Spartan home">
+    <img src="assets/img/logo-emblem.webp?v=19" alt="" width="36" height="36">
+    <span class="brand-t"><svg class="wordmark-svg" viewBox="0 0 226 26" width="176" height="20" role="img" aria-label="Stoic Spartan" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wmhm" x1="0" y1="0" x2="0.16" y2="1"><stop offset="0%" stop-color="#FFFDF7"/><stop offset="22%" stop-color="#ECE2D0"/><stop offset="47%" stop-color="#8B8071"/><stop offset="67%" stop-color="#E6DCC9"/><stop offset="86%" stop-color="#ABA08E"/><stop offset="100%" stop-color="#6F6659"/></linearGradient><linearGradient id="wmhs" gradientUnits="userSpaceOnUse" x1="-90" y1="0" x2="-10" y2="26"><stop offset="0%" stop-color="#FFFDF7" stop-opacity="0"/><stop offset="44%" stop-color="#FFF8E6" stop-opacity="0.88"/><stop offset="56%" stop-color="#F5D998" stop-opacity="0.65"/><stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0; 340 0; 340 0" keyTimes="0; 0.36; 1" dur="4.6s" repeatCount="indefinite"/></linearGradient></defs><text x="0" y="21.5" font-family="'Cormorant Garamond', Georgia, serif" font-size="23.5" font-weight="700" letter-spacing="2.1" fill="#040403">STOIC SPARTAN</text><text x="0" y="20.4" font-family="'Cormorant Garamond', Georgia, serif" font-size="23.5" font-weight="700" letter-spacing="2.1" fill="url(#wmhm)">STOIC SPARTAN</text><text class="wm-sheen" x="0" y="20.4" font-family="'Cormorant Garamond', Georgia, serif" font-size="23.5" font-weight="700" letter-spacing="2.1" fill="url(#wmhs)">STOIC SPARTAN</text></svg><small>Mindset &amp; Market Mastery</small></span>
+  </a>
+  <nav class="pill" aria-label="Main">
+    <a href="https://stoicspartan.uk/method/">Method</a>
+    <a href="https://stoicspartan.uk/mentorship/">Mentorship</a>
+    <a href="https://stoicspartan.uk/academy/">Academy</a>
+    <a href="https://stoicspartan.uk/performance-lab/">Performance Lab</a>
+    <a href="https://stoicspartan.uk/about/">About</a>
+    <a href="https://stoicspartan.uk/stories/">Stories</a>
+    <a href="https://stoicspartan.uk/faq/">FAQ</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-sm btn-gold mag nav-apply" href="https://stoicspartan.uk/apply/"><span class="lbl-full">Apply for Mentorship</span><span class="lbl-short" aria-hidden="true">Apply</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg class="menu-ico menu-ico-bars" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" fill="none" stroke="#F0D084" stroke-width="2" stroke-linecap="round"/></svg><svg class="menu-ico menu-ico-x" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#F0D084" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
-  <div class="mobile-menu" id="mobile-menu">
-    <nav aria-label="Main (mobile)"><a href="method/index.html">Method</a><a href="mentorship/index.html">Mentorship</a><a href="academy/index.html">Academy</a><a href="performance-lab/index.html">Performance Lab</a><a href="about/index.html">About</a><a href="stories/index.html">Stories</a><a href="faq/index.html">FAQ</a></nav>
-    <div class="doors">
-      <span class="eyebrow">Not ready for private mentorship?</span>
-      <a href="mentorship/diagnostic/index.html">Performance Diagnostic · $400</a>
-      <a href="mentorship/masterclass/index.html">Technical Analysis Masterclass · $600</a>
-      <a href="live/index.html">Stoic Spartan Live · $99/month</a>
+
+<!-- MOBILE MENU DRAWER (<= 960px) -->
+<div class="mmenu" id="mobileMenu" hidden>
+  <div class="mmenu-backdrop" data-menu-close></div>
+  <div class="mmenu-panel" role="dialog" aria-modal="true" aria-labelledby="mmenuTitle" tabindex="-1">
+    <div class="mmenu-head">
+      <p class="mmenu-title" id="mmenuTitle">Menu</p>
+      <button class="mmenu-close" type="button" data-menu-close aria-label="Close menu"><span aria-hidden="true">✕</span></button>
     </div>
-    <div class="mt"><a class="btn block" href="apply/index.html">Apply for Mentorship</a></div>
-    <p class="note mt-s">contact@stoicspartan.uk</p>
+    <nav class="mmenu-nav" aria-label="Mobile main">
+      <a href="https://stoicspartan.uk/method/">Method</a>
+      <a href="https://stoicspartan.uk/mentorship/">Mentorship</a>
+      <a href="https://stoicspartan.uk/academy/">Academy</a>
+      <a href="https://stoicspartan.uk/performance-lab/">Performance Lab</a>
+      <a href="https://stoicspartan.uk/about/">About</a>
+      <a href="https://stoicspartan.uk/stories/">Stories</a>
+      <a href="https://stoicspartan.uk/faq/">FAQ</a>
+    </nav>
+    <div class="mmenu-doors">
+      <p class="mmenu-sub">Not ready for private mentorship?</p>
+      <a href="https://stoicspartan.uk/mentorship/diagnostic/"><span>Performance Diagnostic</span><b>$400</b></a>
+      <a href="https://stoicspartan.uk/mentorship/masterclass/"><span>Technical Analysis Masterclass</span><b>$600</b></a>
+      <a href="https://stoicspartan.uk/live/"><span>Stoic Spartan Live</span><b>$99/month</b></a>
+    </div>
+    <a class="btn btn-gold mmenu-apply" href="https://stoicspartan.uk/apply/">Apply for Mentorship</a>
+    <a class="mmenu-mail" href="mailto:contact@stoicspartan.uk">contact@stoicspartan.uk</a>
   </div>
+</div>
 
 <main id="main">
-<section class="hy-hero" id="home" aria-labelledby="hero-title">
-  <figure class="hy-media">
-    <img src="assets/img/mark-desk.webp" srcset="assets/img/mark-desk-480.webp 480w, assets/img/mark-desk.webp 900w" sizes="(max-width: 860px) 100vw, 46vw" alt="Mark, Stoic Spartan founder and trading performance specialist, at a multi-monitor trading desk" width="900" height="1353" fetchpriority="high" decoding="async">
-    <figcaption><strong>Mark</strong><span>Trading Performance Specialist</span></figcaption>
-  </figure>
-  <div class="hy-copy">
-    <p class="hy-pills" aria-label="Trader Development, Performance, Mastery"><span>Trader Development</span><b aria-hidden="true">•</b><span>Performance</span><b aria-hidden="true">•</b><span>Mastery</span></p>
-    <h1 id="hero-title"><span>Master The Holy</span> <span>Trinity Of Trading.</span></h1>
-    <div class="hy-terms" aria-label="Technical Analysis, Risk Management, Trading Psychology"><span>Technical Analysis</span><span>Risk Management</span><span>Trading Psychology</span></div>
-    <p class="hy-lead">Learn to read the market, structure risk professionally and build the discipline to execute under pressure — starting from wherever you are now.</p>
-    <div class="hy-action"><a class="hy-btn" href="apply/index.html">Apply for Mentorship</a></div>
-    <a class="hy-cue" href="#meet">Meet Mark <span aria-hidden="true">↓</span></a>
+
+<!-- HERO: the Stoic Spartan Trifecta assembles from deep space -->
+<section class="sec hero" id="hero">
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="hero-grid wrap" id="heroStage">
+    <div class="hero-copy z2">
+      <div class="hero-top">
+        <p class="eyebrow gold hx">Trader Development • Performance • Mastery</p>
+        <h1 class="display hero-h">
+          <span class="line"><span>Master The</span></span>
+          <span class="line"><span><em>Holy Trinity</em></span></span>
+          <span class="line"><span>Of Trading.</span></span>
+        </h1>
+      </div>
+      <div class="hero-bottom">
+        <ul class="trio hx" aria-label="The Holy Trinity">
+          <li>Technical Analysis</li><li>Risk Management</li><li>Trading Psychology</li>
+        </ul>
+        <p class="lede hx">Learn to read the market, structure risk professionally and build the discipline to execute under pressure — starting from wherever you are now.</p>
+        <div class="cta-stack hx">
+          <div class="cta-row">
+            <a class="btn btn-gold mag" href="https://stoicspartan.uk/apply/">Apply for Mentorship</a>
+            <a class="hero-cue" href="#meet">Meet Mark <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="app-first-note"><strong>Application first:</strong> Submit your application and Mark will personally review it. Suitable applicants are invited to a complimentary 20-minute discovery call.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tri-stage z2" id="triStage">
+      <div class="tri-halo" aria-hidden="true"></div>
+      <div class="tri-3d" id="tri3d" role="img" aria-label="The Stoic Spartan Trifecta: Psychology, Technical Edge and Risk Mastery, forged for consistency">
+        <img class="tri-base" id="triBase" src="assets/img/tri/base.webp?v=19" alt="" width="900" height="900">
+        <img class="tp med" data-k="brain"  src="assets/img/tri/brain.webp?v=19"  alt="" style="left:39.78%;top:7.89%;width:20.44%">
+        <img class="tp med" data-k="chart"  src="assets/img/tri/chart.webp?v=19"  alt="" style="left:10.89%;top:48.44%;width:20.89%">
+        <img class="tp med" data-k="shield" src="assets/img/tri/shield.webp?v=19" alt="" style="left:67.44%;top:48.44%;width:20.89%">
+        <img class="tp word" data-k="psy"    src="assets/img/tri/psy.webp?v=19"    alt="" style="left:37.22%;top:24.44%;width:25.56%">
+        <img class="tp word" data-k="tech"   src="assets/img/tri/tech.webp?v=19"   alt="" style="left:8.89%;top:67.33%;width:27.56%">
+        <img class="tp word" data-k="risk"   src="assets/img/tri/risk.webp?v=19"   alt="" style="left:64%;top:67.33%;width:26.44%">
+        <img class="tp word" data-k="forged" src="assets/img/tri/forged.webp?v=19" alt="" style="left:34.44%;top:69.11%;width:33.33%">
+        <div class="tri-sweep" aria-hidden="true"></div>
+      </div>
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    </div>
   </div>
-</section><section aria-label="Stoic Spartan credentials at a glance" class="proof-band proof-band-v510">
-<div class="proof-item proof-item-markets"><strong class="proof-title"><span class="proof-big-number">13</span><span class="proof-title-words">YEARS IN THE MARKETS</span></strong><span>Investor • Swing Trader • Day Trader • Scalper</span></div>
-<div class="proof-item"><strong class="proof-title"><span class="proof-big-number">18</span><span class="proof-title-words">YEARS</span></strong><span>Behavioural Transformation Experience</span></div>
-<div class="proof-item"><strong>FUNDED</strong><span>Professional Prop-Firm Trader &amp; Scaling Specialist</span></div>
-<div class="proof-item"><strong>TECHNICAL</strong><span>Market &amp; Technical Analyst</span></div>
-</section><section class="section hy-meet" id="meet"><div class="wrap split top">
-  <div><span class="eyebrow">Meet Mark</span><h2 class="h2">Most trading educators teach charts. Few understand people. <em>Stoic Spartan does both.</em></h2></div>
-  <div class="prose">
-    <p class="lede" style="margin-top:0">Mark is an investor, trader and trading performance specialist with 13 years’ experience in the markets — from longer-term investing to swing trading, intraday trading and scalping.</p>
-    <p>Before Stoic Spartan, he spent 18 years working across rehabilitation centres, prisons and various communities, helping more than 1,500 individuals understand and change deeply ingrained behavioural patterns. That experience now sits alongside serious market education.</p>
-    <div class="actions"><a class="link" href="about/index.html#mark">Meet Mark →</a><a class="link" href="spartan-story/index.html">Read The Spartan Story →</a></div>
+  <div class="scroll-cue z2" aria-hidden="true"><span></span>Scroll</div>
+</section>
+
+<!-- CREDENTIALS PROOF BAND (verbatim from live homepage) -->
+<section class="proof-band z2" id="proof" aria-label="Stoic Spartan credentials at a glance">
+  <div class="wrap proof-grid">
+    <div class="proof-item">
+      <strong class="proof-title"><span class="proof-num">13</span><span class="proof-words">Years in the Markets</span></strong>
+      <span>Investor • Swing Trader • Day Trader • Scalper</span>
+    </div>
+    <div class="proof-item">
+      <strong class="proof-title"><span class="proof-num">18</span><span class="proof-words">Years</span></strong>
+      <span>Behavioural Transformation Experience</span>
+    </div>
+    <div class="proof-item">
+      <strong class="proof-title"><span class="proof-word-hi">Funded</span></strong>
+      <span>Professional Prop-Firm Trader &amp; Scaling Specialist</span>
+    </div>
+    <div class="proof-item">
+      <strong class="proof-title"><span class="proof-word-hi">Technical</span></strong>
+      <span>Market &amp; Technical Analyst</span>
+    </div>
   </div>
-</div></section><section class="section iron hy-work" id="how-mark-works"><div class="wrap">
-  <span class="eyebrow">How Mark works with traders</span><h2 class="h2 wide">Insight matters. Changed behaviour matters more.</h2>
-  <p class="lede mt">The problems traders bring to Mark are concrete — and so is the work.</p>
-  <div class="mt-l"><div aria-label="Problems Stoic Spartan helps traders address" class="problem-grid">
-<span>Break the revenge-trading loop</span>
-<span>Size the position correctly</span>
-<span>Stop taking profits too early</span>
-<span>Prevent risk escalation after losses</span>
-<span>Stop trading poor environments</span>
-<span>Wait for confirmation, not anticipation</span>
-<span>Break boom-and-bust funded-account cycles</span>
-<span>Learn when not to trade</span>
-</div></div>
-  <h3 class="h3 mt-xl">Four mentoring principles</h3>
-  <div class="grid g4 mt hy-principles"><div><h4>Empathy without collusion.</h4><p>Understand why a pattern shows up during execution, then put practical solutions in place.</p></div><div><h4>Challenge without humiliation.</h4><p>Contradictions and rationalisations are named early and explored without judgement.</p></div><div><h4>Responsibility without shame.</h4><p>Own what happened, learn from it and change it — without guilt becoming another barrier.</p></div><div><h4>Independence over dependency.</h4><p>The goal is a trader who can see, understand and correct their own behaviour.</p></div></div>
-  <div class="actions"><a class="link" href="about/index.html#how-mark-works">How the work is done →</a></div>
-</div></section><section class="section trifecta-section hy-trifecta" id="trifecta">
-<div class="container trifecta-grid">
-<div>
-<p class="eyebrow">The Stoic Spartan Trifecta</p>
-<h2 class="section-title">Why technical analysis alone is not enough.</h2>
-<p class="lead">If successful trading were simply a matter of learning charts, indicators and setups, there would be vastly more consistently profitable traders.</p>
-<p class="research-line">Technical competence alone does not guarantee professional performance. <a class="link" href="method/index.html#research">See the research →</a></p>
-<div class="trinity-statements">
-<p><strong>Technical Analysis</strong><span>Identifies opportunity.</span></p>
-<p><strong>Risk Management</strong><span>Protects the capital and keeps you in the game.</span></p>
-<p><strong>Trading Psychology</strong><span>Determines whether you can execute the edge consistently when money and emotion are involved.</span></p>
-</div>
-</div>
-<figure class="trifecta-frame">
-<img alt="Stoic Spartan Trifecta: technical edge, psychology and risk mastery" decoding="async" height="900" loading="lazy" sizes="(max-width: 900px) 92vw, 560px" src="assets/img/trifecta.webp" srcset="assets/img/trifecta-560.webp 560w, assets/img/trifecta.webp 900w" width="900"/>
-</figure>
-</div>
-</section><section class="section hy-evidence" id="evidence"><div class="wrap">
-  <span class="eyebrow">The work, up close</span><h2 class="h2 wide">What a performance conversation actually inspects.</h2>
-  <div class="hy-evidence-grid mt-l"><figure class="hy-review"><figcaption><span class="eyebrow">Illustrative Trade Review · Performance Lab</span><b>NQ · New York Open</b><small>Illustrative example — not client data</small></figcaption>
-  <dl><div><dt>Environment</dt><dd>NQ, New York Open. Rotational auction trading inside prior value with overlapping structure and no clean directional expansion.</dd></div><div><dt>Location</dt><dd>Long initiated around mid-value rather than at VAL, a value-edge rejection or a confirmed reclaim with space to rotate.</dd></div><div><dt>Behaviour</dt><dd>Continuation was anticipated before displacement and confirmation; the stop then created an immediate urge to re-enter.</dd></div><div><dt>Root Cause</dt><dd>Missed-move frustration created urgency. Participation became more important than environmental discipline and trade quality.</dd></div><div class=fix><dt>Clear Rule To Fix</dt><dd>No directional entry from mid-value without displacement, reclaim and confirmation. Otherwise trade the rotational auction from value edges — or stay flat.</dd></div></dl>
-  <p class="more-link"><a class="link" href="performance-lab/index.html#worked-example">See the full worked example →</a></p></figure><div class="hy-quotes"><figure class="hy-quote"><blockquote>“I found myself calmer under pressure. I found I had a plan, and I planned my trades, and I traded my plan.”</blockquote><figcaption><b>John</b><span>Private Trading Performance Coaching</span><a class="link" href="stories/index.html#testimonial-john">Read John’s full story →</a></figcaption></figure><figure class="hy-quote"><blockquote>“Whenever I’ve had a personal question or something I wasn’t sure about, Mark has been there to answer it and explain it properly, using real examples and trade charts so I can actually understand what is happening rather than just being told what to do.”</blockquote><figcaption><b>Sanjeev</b><span>Elite Mentorship</span><a class="link" href="stories/index.html#testimonial-sanjeev">Read Sanjeev’s full story →</a></figcaption></figure><p class="note">Excerpts from full client stories. Individual experiences; results vary. <a class="link" href="stories/index.html">All trader stories →</a></p></div></div>
-</div></section><section class="section iron" id="ways"><div class="wrap">
-  <span class="eyebrow">Ways to work with Mark</span><h2 class="h2">Choose the level of support that fits where you are now.</h2>
-  <p class="lede mt">Private mentorship: Core, Pro and Elite. All prices in USD. <a class="link" href="mentorship/index.html#compare">Compare every inclusion →</a></p>
-  <div class="mt-l"><div class="tiers"><article class="card tier" aria-labelledby="tier-core"><span class="eyebrow">Entry point into private mentorship</span>
-<h3 class="name" id="tier-core">Core</h3><div class="price"><b>$300</b><span>USD / month</span></div><p class="fits">Fits · Foundation · Consistency</p><p class="summary">Personal 1-to-1 development across Technical Analysis, Risk Management and Trading Psychology, with regular direct support.</p><ul class="card-list"><li>1 × private 45-minute 1-to-1 session each month</li><li>Regular direct communication and support</li><li>Includes Stoic Spartan Live while active</li></ul><a class="btn" href="apply/index.html?pathway=core">Apply for Core</a></article><article class="card tier featured" aria-labelledby="tier-pro"><span class="badge">FEATURED PATHWAY</span><span class="eyebrow">Intensive private mentorship</span>
-<h3 class="name" id="tier-pro">Pro</h3><div class="price"><b>$800</b><span>USD / month</span></div><p class="fits">Fits · Consistency · Funding · Optimisation</p><p class="summary">A closer mentorship relationship with weekly live 1-to-1 coaching, more frequent direct contact, deeper individual analysis and ongoing accountability.</p><p class="plus">Everything in Core, plus:</p><ul class="card-list"><li>1 × private 60-minute 1-to-1 coaching session each week</li><li>Intensive direct communication — potentially up to daily</li><li>Includes Stoic Spartan Live while active</li></ul><a class="btn" href="apply/index.html?pathway=pro">Apply for Pro</a></article><article class="card tier" aria-labelledby="tier-elite"><span class="eyebrow">Bespoke comprehensive mentorship</span>
-<h3 class="name" id="tier-elite">Elite</h3><div class="price"><b class="word">Application only</b></div><p class="fits">Fits · Any starting point · Bespoke development</p><p class="summary">The most comprehensive Stoic Spartan mentorship pathway, built around the individual rather than a predetermined starting level.</p><ul class="card-list"><li>High-touch 1-to-1 mentorship</li><li>Complete trading-system development or refinement</li><li>Includes Stoic Spartan Live while active</li></ul><a class="btn" href="apply/index.html?pathway=elite">Apply for Elite</a></article></div><p class="tiers-hint" aria-hidden="true">Swipe to compare Core · Pro · Elite →</p></div>
-  <h3 class="h3 mt-xl">Prefer a focused programme or group access?</h3>
-  <div class="grid g3 mt-l doors-grid"><article class="card door"><span class="eyebrow">Focused one-off review</span><h3 class="h3"><a href="mentorship/diagnostic/index.html">Performance Diagnostic</a></h3><div class="price">$400 <small>USD one-time</small></div><p>Find the real constraint. Leave with priorities, rules and an actionable development plan.</p><p class="live-note">✓ 30 days of Live included</p><div class="cta"><a class="link" href="mentorship/diagnostic/index.html">See details →</a><a class="btn-outline" href="https://cal.com/stoicspartan-call/free-call" target="_blank" rel="noopener">Book a free call about the Diagnostic <span aria-hidden="true">↗</span></a></div></article><article class="card door"><span class="eyebrow">Four-week private intensive</span><h3 class="h3"><a href="mentorship/masterclass/index.html">Technical Analysis Masterclass</a></h3><div class="price">$600 <small>USD one-time</small></div><p>Develop chart reading, market context, strategy and a technical framework you understand.</p><p class="live-note">✓ Live included for all 4 weeks</p><div class="cta"><a class="link" href="mentorship/masterclass/index.html">See details →</a><a class="btn-outline" href="https://cal.com/stoicspartan-call/free-call" target="_blank" rel="noopener">Book a free call about the Masterclass <span aria-hidden="true">↗</span></a></div></article><article class="card door"><span class="eyebrow">Group access</span><h3 class="h3"><a href="live/index.html">Stoic Spartan Live</a></h3><div class="price">$99 <small>USD / month</small></div><p>Learn, analyse and develop inside the live Stoic Spartan environment. Not a signal room.</p><div class="cta"><a class="link" href="live/index.html">See details →</a><a class="btn-outline" href="https://cal.com/stoicspartan-call/free-call" target="_blank" rel="noopener">Book a free call about Stoic Spartan Live <span aria-hidden="true">↗</span></a></div></article></div>
-</div></section><section class="section hy-guide" id="deeper"><div class="wrap hy-guide-grid">
-  <a class="hy-cover" href="assets/guide/stoic-spartan-fear-market-psychology-guide.pdf" target="_blank" rel="noopener"><img src="assets/img/guide-cover.webp" alt="Cover of the free guide Fear, Market Psychology and the Trader’s Mindset" width="700" height="989" loading="lazy" decoding="async"></a>
-  <div><span class="eyebrow">Not ready yet? Start with the Academy</span><h2 class="h2">Fear, Market Psychology &amp; The Trader’s Mindset</h2>
-    <p class="hy-tag">Free Academy guide · 9 pages</p>
-    <p class="lede mt">Explore market sentiment, probability, position sizing and the discipline of executing a defined trading process despite uncertainty.</p>
-    <p>Stoic Spartan Academy: practical resources and checklists designed to be used — not simply consumed.</p>
-    <p>Also free: <a class="link" href="academy/index.html#dopamine-checklist">The Dopamine Trigger Avoidance Checklist →</a> and <a class="link" href="academy/index.html#sunday-reset">The Weekly Ritual Pack →</a></p>
-    <div class="actions"><a class="btn-outline" href="assets/guide/stoic-spartan-fear-market-psychology-guide.pdf" target="_blank" rel="noopener">Read the guide <span aria-hidden="true">↗</span></a><a class="link" href="assets/guide/stoic-spartan-fear-market-psychology-guide.pdf" download>Download PDF</a><a class="link" href="academy/index.html">Explore the Academy →</a></div>
+</section>
+
+<!-- MEET MARK (full-colour portrait, no grayscale or wash) -->
+<section class="sec meet" id="meet">
+  <div class="wrap meet-grid">
+    <div class="meet-visual">
+      <figure class="portrait z2" id="portrait">
+        <img src="assets/img/mark-desk.webp?v=19" srcset="assets/img/mark-desk-480.webp?v=19 480w, assets/img/mark-desk.webp?v=19 900w" sizes="(max-width: 860px) 78vw, 32vw" alt="Mark, Stoic Spartan founder and trading performance specialist, at a multi-monitor trading desk" width="900" height="1353">
+        <figcaption><strong>Mark</strong><span>Trading Performance Specialist</span></figcaption>
+      </figure>
+      <div class="chip-card fc fc1 z3" data-depth="1.1"><b>13</b><span>Years in the markets</span><i>Investor • Swing • Day • Scalper</i></div>
+      <div class="chip-card fc fc2 z3" data-depth="0.7"><b>18</b><span>Years</span><i>Behavioural Transformation</i></div>
+      <div class="chip-card fc fc3 z3" data-depth="1.4"><b class="w">Funded</b><i>Prop Firm Trader</i></div>
+      <div class="chip-card fc fc4 z3" data-depth="0.9"><b class="w">1,500+</b><i>Individuals Supported</i></div>
+    </div>
+    <div class="meet-copy z2">
+      <p class="eyebrow gold reveal">Meet Mark</p>
+      <h2 class="display h2 split">Most trading educators teach charts. Few understand people. <em>Stoic Spartan</em> does both.</h2>
+      <p class="lede reveal">Mark is an investor, trader and trading performance specialist with 13 years’ experience in the markets — from longer-term investing to swing trading, intraday trading and scalping.</p>
+      <p class="lede reveal">Before Stoic Spartan, he spent 18 years working across rehabilitation centres, prisons and various communities, helping more than 1,500 individuals understand and change deeply ingrained behavioural patterns. That experience now sits alongside serious market education.</p>
+      <p class="fine reveal"><a href="https://stoicspartan.uk/about/#mark">Meet Mark →</a> &nbsp;&nbsp; <a href="https://stoicspartan.uk/spartan-story/">Read The Spartan Story →</a></p>
+    </div>
   </div>
-</div></section><section class="section home-faq-summary hy-faq" id="faq">
-<div class="container narrow"><p class="eyebrow">FAQ</p><h2 class="section-title">What you should know before joining or applying.</h2><div class="faq-list">
-<details><summary>Do you provide trading signals?</summary><p>No. Stoic Spartan is not a signal service and does not issue trade alerts or tell members what they should buy or sell. During Stoic Spartan Live, Mark may analyse markets and trade his own account in real time, explaining the market context, strategy, risk and decision-making behind what he is doing. Members make their own independent trading decisions. Any trading shown during a live session is educational and should not be treated as a recommendation or instruction to copy a trade. Trading involves substantial risk.</p></details>
-<details><summary>What is the difference between Stoic Spartan Live, Core, Pro and Elite?</summary><p>Stoic Spartan Live is the group-access doorway into the Stoic Spartan environment. Core is the entry point into private mentorship, adding personal 1-to-1 development across Technical Analysis, Risk Management and Trading Psychology alongside ongoing direct support. Pro is a more intensive private mentorship pathway, with weekly live 1-to-1 sessions, closer ongoing contact and deeper individual analysis and accountability. Elite is the most comprehensive and bespoke Stoic Spartan mentorship pathway. It is not reserved for advanced traders: the programme begins at the individual's current level and is built around the areas that will create the greatest progression — from Technical Analysis and strategy development to execution, Trading Psychology, Risk Management, processes and funded-trader development. Core, Pro and Elite all include the complete Stoic Spartan Live membership while mentorship is active.</p></details>
-<details><summary>What markets are covered?</summary><p>The principles apply across futures, indices, NASDAQ, S&amp;P 500, gold, silver, forex and crypto, including Micro Nasdaq, Micro S&amp;P 500, Micro Gold and Micro Silver futures. The exact technical focus can be adapted to the trader and instrument.</p></details>
-<details><summary>Are profits, funding or payouts guaranteed?</summary><p>No. Trading involves substantial risk. Coaching can improve process, knowledge, decision-making and discipline, but no legitimate programme can guarantee a trading outcome.</p></details>
-</div><div class="actions"><a class="link" href="faq/index.html">View All Frequently Asked Questions →</a></div></div>
-</section><section class="section final-cta" id="next-stage">
-<div class="container apply-grid">
-<div>
-<p class="teacher-line">“When the student is ready, the teacher appears.”</p>
-<p class="eyebrow">Your Next Stage</p>
-<h2>Become The Trader You Say You Want To Become.</h2>
-<p>Perhaps another indicator or another video is no longer enough. If the next stage requires structure, accountability, expertise and someone capable of identifying what you cannot yet see in yourself, Stoic Spartan is ready to meet you there.</p>
-<p class="final-mark-line">“The market can do what it wants. We need to do what we planned to do.”</p>
-<h3>Master Yourself. Master The Market.</h3><div class="actions"><a class="btn" href="apply/index.html">Apply for Mentorship</a><a class="btn-outline" href="https://cal.com/stoicspartan-call/free-call" target="_blank" rel="noopener">Book a Free 20-Min Discovery Call ↗</a></div><p class="risk-line">Education and coaching, not a guarantee of profitability, funding or payouts. Trading involves substantial risk.</p>
+</section>
+
+<!-- HOW MARK WORKS WITH TRADERS (verbatim from live homepage) -->
+<section class="sec sec-iron" id="how-mark-works">
+  <div class="wrap">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">How Mark works with traders</p>
+      <h2 class="display h2 split">Insight matters. <em>Changed behaviour</em> matters more.</h2>
+      <p class="lede reveal">The problems traders bring to Mark are concrete — and so is the work.</p>
+    </div>
+    <div class="problem-grid z2 reveal" aria-label="Problems Stoic Spartan helps traders address">
+      <span>Break the revenge-trading loop</span>
+      <span>Size the position correctly</span>
+      <span>Stop taking profits too early</span>
+      <span>Prevent risk escalation after losses</span>
+      <span>Stop trading poor environments</span>
+      <span>Wait for confirmation, not anticipation</span>
+      <span>Break boom-and-bust funded-account cycles</span>
+      <span>Learn when not to trade</span>
+    </div>
+    <h3 class="sub-h3 z2 reveal">Four mentoring principles</h3>
+    <div class="principles-grid z2">
+      <article class="surface-card reveal-card">
+        <span class="num">01</span>
+        <h4>Empathy without collusion.</h4>
+        <p>Understand why a pattern shows up during execution, then put practical solutions in place.</p>
+      </article>
+      <article class="surface-card reveal-card">
+        <span class="num">02</span>
+        <h4>Challenge without humiliation.</h4>
+        <p>Contradictions and rationalisations are named early and explored without judgement.</p>
+      </article>
+      <article class="surface-card reveal-card">
+        <span class="num">03</span>
+        <h4>Responsibility without shame.</h4>
+        <p>Own what happened, learn from it and change it — without guilt becoming another barrier.</p>
+      </article>
+      <article class="surface-card reveal-card">
+        <span class="num">04</span>
+        <h4>Independence over dependency.</h4>
+        <p>The goal is a trader who can see, understand and correct their own behaviour.</p>
+      </article>
+    </div>
+    <p class="fine z2 reveal"><a href="https://stoicspartan.uk/about/#how-mark-works">How the work is done →</a></p>
+  </div>
+</section>
+
+<!-- THE STOIC SPARTAN TRIFECTA -->
+<section class="sec trifecta" id="trifecta">
+  <div class="wrap">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">The Stoic Spartan Trifecta</p>
+      <h2 class="display h2 split">Why technical analysis <em>alone</em> is not enough.</h2>
+      <p class="lede reveal">If successful trading were simply a matter of learning charts, indicators and setups, there would be vastly more consistently profitable traders. Technical competence alone does not guarantee professional performance.</p>
+    </div>
+    <div class="tri z2">
+      <article class="tri-card reveal-card"><span class="num">01</span><p class="tri-k">Develop The Edge</p><h3>Technical Analysis</h3><p>Identifies opportunity.</p></article>
+      <article class="tri-card reveal-card"><span class="num">02</span><p class="tri-k">Protect The Capital</p><h3>Risk Management</h3><p>Protects the capital and keeps you in the game.</p></article>
+      <article class="tri-card reveal-card"><span class="num">03</span><p class="tri-k">Master The Trader</p><h3>Trading Psychology</h3><p>Determines whether you can execute the edge consistently when money and emotion are involved.</p></article>
+    </div>
+    <p class="fine z2 reveal"><a href="https://stoicspartan.uk/method/#research">See the research →</a></p>
+  </div>
+</section>
+
+<!-- TECHNICAL ANALYSIS (pinned interactive scroll-linked candlestick chart: Setup -> Breakout -> Confirmation) -->
+<div class="pinwrap" id="edge-wrap">
+<section class="sec dark edge" id="edge">
+  <canvas class="stage z0" id="candles" aria-label="Animated illustration: candlesticks forming a trend, pullback, setup, breakout and confirmation"></canvas>
+  <div class="edge-shade z0" aria-hidden="true"></div>
+  <div class="wrap edge-inner z2">
+    <div class="edge-copy">
+      <p class="eyebrow gold">Technical Analysis · Develop The Edge</p>
+      <h2 class="display h2">Learn to read the market.<br><em>Build the edge.</em></h2>
+      <p class="lede">Understand the environment before reaching for an entry. Read location, value, structure, momentum and behaviour together — waiting for the setup, breakout and confirmation rather than anticipating.</p>
+      <ol class="flow" id="flow"><li>Trend</li><li>Pullback</li><li>Setup</li><li>Breakout</li><li>Confirmation</li><li>Execution</li></ol>
+      <p class="tagline">Illustrative price structure — not a live market or a trade.</p>
+    </div>
+  </div>
+</section>
 </div>
 
-</div>
-</section><script src="assets/js/legacy.js" data-root="./"></script>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class="brand" href="index.html"><img src="assets/img/helmet-128.png" alt="" width="38" height="38" loading="lazy"><span><b>STOIC SPARTAN</b><small>Mindset &amp; Market Mastery</small></span></a>
-        <p class="pos">Most trading educators teach charts. Few understand people. Stoic Spartan does both.</p>
-        <a class="mail link" href="mailto:contact@stoicspartan.uk">contact@stoicspartan.uk</a>
-        <nav class="social" aria-label="Stoic Spartan social channels"><strong>Connect with Stoic Spartan</strong><a href="https://t.me/+S4cW6xROG1tlNzI0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M21.4 4.6 2.9 11.7c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.1zM9 14.6l8.6-5.4c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1z"/></svg><span>Telegram</span></a><a href="https://www.youtube.com/@stoicspartantrading" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg><span>YouTube</span></a><a href="https://x.com/StoicSpartanUK" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.2l-7 8 8.2 10.9h-6.4l-5-6.6L5 21.9H1.8l7.5-8.6L1.4 3H8l4.5 6zm-1.1 17h1.8L7.3 4.8H5.4z"/></svg><span>X · @StoicSpartanUK</span></a><a href="https://www.instagram.com/stoicspartanuk/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg><span>Instagram · @stoicspartanuk</span></a></nav>
-      </div>
-      <div><h2>Work with Mark</h2><ul><li><a href="mentorship/index.html">Mentorship</a></li><li><a href="mentorship/diagnostic/index.html">Performance Diagnostic</a></li><li><a href="mentorship/masterclass/index.html">TA Masterclass</a></li><li><a href="live/index.html">Stoic Spartan Live</a></li><li><a href="apply/index.html">Apply</a></li></ul></div><div><h2>Explore</h2><ul><li><a href="method/index.html">Method</a></li><li><a href="performance-lab/index.html">Performance Lab</a></li><li><a href="academy/index.html">Academy</a></li><li><a href="academy/index.html#market-psychology-guide">Free guide</a></li><li><a href="stories/index.html">Trader Stories</a></li><li><a href="about/index.html#ecosystem">More Than Trading</a></li></ul></div><div><h2>About</h2><ul><li><a href="about/index.html#mark">Meet Mark</a></li><li><a href="spartan-story/index.html">The Spartan Story</a></li><li><a href="faq/index.html">FAQ</a></li><li><a href="contact/index.html">Contact Us</a></li><li><a href="risk-disclosure/index.html">Risk disclosure</a></li><li><a href="privacy/index.html">Privacy</a></li><li><a href="terms/index.html">Terms</a></li></ul></div>
+<!-- TRADING PSYCHOLOGY (pinned): 3D gold particle brain approach -> inside -> 3-chapter psychological spiral (21 thoughts) -> Spartan Code -->
+<div class="pinwrap" id="mind-wrap">
+<section class="sec dark mind" id="mind">
+  <canvas class="stage z0" id="neurons" aria-hidden="true"></canvas>
+  <canvas class="stage z0" id="brain" aria-label="Animated illustration: a glowing neural brain approaching, then the view travels inside it"></canvas>
+  <div class="mind-flash z0" id="mindFlash" aria-hidden="true"></div>
+  <div class="mind-vignette z0" aria-hidden="true"></div>
+  <div class="mind-intro wrap z2" id="mindIntro">
+    <p class="eyebrow gold">Trading Psychology · Master The Trader</p>
+    <h2 class="display h2 mind-h">The greatest edge is often <em>invisible.</em></h2>
+    <p class="lede">The capacity to execute what you already know when uncertainty, money and emotion collide.</p>
+  </div>
+  <div class="spiral z2" id="spiral" aria-label="The psychological spiral: before, during and after the trade">
+    <div class="spiral-ch" data-ch="1">
+      <div class="spiral-head"><p class="spiral-k"><span>01</span> · BEFORE THE TRADE</p><p class="spiral-prog" aria-hidden="true">1 / 3</p></div>
+      <ol class="spiral-lines">
+        <li><span class="ln">“I’ll wait for my setup.”</span></li>
+        <li><span class="ln">“I’ve been sat here all morning.”</span></li>
+        <li><span class="ln">“I should’ve taken that last move.”</span></li>
+        <li><span class="ln">“It’s going without me.”</span></li>
+        <li><span class="ln">“If I wait, I’ll miss it.”</span></li>
+        <li><span class="ln">“It’s close enough to my setup.”</span></li>
+        <li class="trigger"><span class="ln">“I’ll get in now.”</span></li>
+      </ol>
     </div>
-    <div class="legal-strip">
+    <div class="spiral-ch" data-ch="2">
+      <div class="spiral-head"><p class="spiral-k"><span>02</span> · DURING THE TRADE</p><p class="spiral-prog" aria-hidden="true">2 / 3</p></div>
+      <ol class="spiral-lines">
+        <li><span class="ln">“Should I take profits before it comes back?”</span></li>
+        <li><span class="ln">“I can’t let another winner turn red.”</span></li>
+        <li><span class="ln">“It’s just a pullback.”</span></li>
+        <li><span class="ln">“I’m not getting stopped out by a tick.”</span></li>
+        <li><span class="ln">“Give it a bit more room.”</span></li>
+        <li><span class="ln">“If I add here, I only need a small bounce.”</span></li>
+        <li class="trigger"><span class="ln">“If it gets back to my entry, I swear I’ll close it.”</span></li>
+      </ol>
+    </div>
+    <div class="spiral-ch" data-ch="3">
+      <div class="spiral-head"><p class="spiral-k"><span>03</span> · AFTER THE TRADE</p><p class="spiral-prog" aria-hidden="true">3 / 3</p></div>
+      <ol class="spiral-lines">
+        <li><span class="ln">“I should’ve just taken the stop.”</span></li>
+        <li><span class="ln">“I was up ten minutes ago.”</span></li>
+        <li><span class="ln">“Why do I keep doing this?”</span></li>
+        <li><span class="ln">“I can’t finish red.”</span></li>
+        <li><span class="ln">“I need to win it back.”</span></li>
+        <li><span class="ln">“Two contracts and I’m back to even.”</span></li>
+        <li class="trigger"><span class="ln">“Just one more trade.”</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="code-wrap z2" id="code">
+    <p class="code-k">The Spartan Code</p>
+    <p>“We do not trade for excitement.”</p>
+    <p>“We do not trade for emotion.”</p>
+    <p>“We do not trade for dopamine.”</p>
+    <p class="hi">“We trade for <em>mastery, precision, and legacy.</em>”</p>
+  </div>
+  <p class="mind-note z2" id="mindNote">Insight matters. <em>Changed behaviour</em> matters more.</p>
+</section>
+</div>
+
+<!-- DEVELOPMENT PATH -->
+<section class="sec path" id="path">
+  <div class="wrap">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">The Stoic Spartan Development System</p>
+      <h2 class="display h2 split">A development path built around the trader <em>you are now.</em></h2>
+      <p class="lede reveal">Every trader follows a different path. Development should reflect current ability, personality, lifestyle, objectives, strengths, weaknesses, trading style and behavioural tendencies.</p>
+    </div>
+    <ol class="stages z2">
+      <li class="stage-c reveal-card" id="st1"><span class="node" aria-hidden="true"></span><span class="num">01</span><h3>Foundation</h3><p>Build technical literacy, risk discipline, routines and a repeatable process.</p><p class="fit">Best fit · Core, Technical Analysis Masterclass or Elite</p></li>
+      <li class="stage-c reveal-card" id="st2"><span class="node" aria-hidden="true"></span><span class="num">02</span><h3>Consistency</h3><p>Find the leaks: overtrading, poor selection, emotional exits, risk drift and process inconsistency.</p><p class="fit">Best fit · Core, Performance Diagnostic Review, Technical Analysis Masterclass or Elite</p></li>
+      <li class="stage-c reveal-card" id="st3"><span class="node" aria-hidden="true"></span><span class="num">03</span><h3>Funding</h3><p>Translate edge into rule-compliant execution, drawdown control and sustainable prop-firm performance.</p><p class="fit">Best fit · Pro, Performance Diagnostic Review or Elite</p></li>
+      <li class="stage-c reveal-card" id="st4"><span class="node" aria-hidden="true"></span><span class="num">04</span><h3>Optimisation</h3><p>Refine expectancy, execution quality, self-mastery and performance under pressure.</p><p class="fit">Best fit · Pro or Elite</p></li>
+    </ol>
+    <p class="quote z2 reveal">Mastery has no finish line. You do not need to be an elite trader to begin. <em>You just need to be prepared to become one.</em></p>
+  </div>
+</section>
+
+<!-- THE WORK, UP CLOSE: WORKED TRADE REVIEW & CLIENT STORIES (verbatim from live homepage) -->
+<section class="sec sec-iron" id="evidence">
+  <div class="wrap">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">The work, up close</p>
+      <h2 class="display h2 split">What a performance conversation <em>actually inspects.</em></h2>
+    </div>
+    <div class="evidence-grid z2">
+      <figure class="review-card reveal-card">
+        <figcaption class="review-head">
+          <span class="eyebrow gold">Illustrative Trade Review · Performance Lab</span>
+          <b>NQ · New York Open</b>
+          <small>Illustrative example — not client data</small>
+        </figcaption>
+        <dl class="review-dl">
+          <div><dt>Environment</dt><dd>NQ, New York Open. Rotational auction trading inside prior value with overlapping structure and no clean directional expansion.</dd></div>
+          <div><dt>Location</dt><dd>Long initiated around mid-value rather than at VAL, a value-edge rejection or a confirmed reclaim with space to rotate.</dd></div>
+          <div><dt>Behaviour</dt><dd>Continuation was anticipated before displacement and confirmation; the stop then created an immediate urge to re-enter.</dd></div>
+          <div><dt>Root Cause</dt><dd>Missed-move frustration created urgency. Participation became more important than environmental discipline and trade quality.</dd></div>
+          <div class="fix"><dt>Clear Rule To Fix</dt><dd>No directional entry from mid-value without displacement, reclaim and confirmation. Otherwise trade the rotational auction from value edges — or stay flat.</dd></div>
+        </dl>
+        <p class="review-more"><a href="https://stoicspartan.uk/performance-lab/#worked-example">See the full worked example →</a></p>
+      </figure>
+
+      <div class="stories-col">
+        <figure class="story-card reveal-card">
+          <blockquote>“I found myself calmer under pressure. I found I had a plan, and I planned my trades, and I traded my plan.”</blockquote>
+          <figcaption>
+            <b>John</b>
+            <span>Private Trading Performance Coaching</span>
+            <a href="https://stoicspartan.uk/stories/#testimonial-john">Read John’s full story →</a>
+          </figcaption>
+        </figure>
+        <figure class="story-card reveal-card">
+          <blockquote>“Whenever I’ve had a personal question or something I wasn’t sure about, Mark has been there to answer it and explain it properly, using real examples and trade charts so I can actually understand what is happening rather than just being told what to do.”</blockquote>
+          <figcaption>
+            <b>Sanjeev</b>
+            <span>Elite Mentorship</span>
+            <a href="https://stoicspartan.uk/stories/#testimonial-sanjeev">Read Sanjeev’s full story →</a>
+          </figcaption>
+        </figure>
+        <p class="stories-note reveal">Excerpts from full client stories. Individual experiences; results vary. <a href="https://stoicspartan.uk/stories/">All trader stories →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAYS TO WORK WITH MARK: MENTORSHIP TIERS & FOCUSED PROGRAMMES (exact live offers + application-first journey) -->
+<section class="sec" id="ways">
+  <div class="wrap">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">Ways to work with Mark</p>
+      <h2 class="display h2 split">Choose the level of support that fits where you are <em>now.</em></h2>
+      <p class="lede reveal">Private mentorship: Core, Pro and Elite. All prices in USD. <a class="inline-link" href="https://stoicspartan.uk/mentorship/#compare">Compare every inclusion →</a></p>
+    </div>
+
+    <div class="tiers-grid z2">
+      <article class="tier-card reveal-card" aria-labelledby="tier-core">
+        <span class="eyebrow gold">Entry point into private mentorship</span>
+        <h3 class="tier-name" id="tier-core">Core</h3>
+        <div class="tier-price"><b>$300</b><span>USD / month</span></div>
+        <p class="tier-fits">Fits · Foundation · Consistency</p>
+        <p class="tier-sum">Personal 1-to-1 development across Technical Analysis, Risk Management and Trading Psychology, with regular direct support.</p>
+        <ul class="tier-list">
+          <li>1 × private 45-minute 1-to-1 session each month</li>
+          <li>Regular direct communication and support</li>
+          <li>Includes Stoic Spartan Live while active</li>
+        </ul>
+        <a class="btn btn-gold mag" href="https://stoicspartan.uk/apply/?pathway=core">Apply for Core</a>
+      </article>
+
+      <article class="tier-card featured reveal-card" aria-labelledby="tier-pro">
+        <span class="tier-badge">FEATURED PATHWAY</span>
+        <span class="eyebrow gold">Intensive private mentorship</span>
+        <h3 class="tier-name" id="tier-pro">Pro</h3>
+        <div class="tier-price"><b>$800</b><span>USD / month</span></div>
+        <p class="tier-fits">Fits · Consistency · Funding · Optimisation</p>
+        <p class="tier-sum">A closer mentorship relationship with weekly live 1-to-1 coaching, more frequent direct contact, deeper individual analysis and ongoing accountability.</p>
+        <p class="tier-plus">Everything in Core, plus:</p>
+        <ul class="tier-list">
+          <li>1 × private 60-minute 1-to-1 coaching session each week</li>
+          <li>Intensive direct communication — potentially up to daily</li>
+          <li>Includes Stoic Spartan Live while active</li>
+        </ul>
+        <a class="btn btn-gold mag" href="https://stoicspartan.uk/apply/?pathway=pro">Apply for Pro</a>
+      </article>
+
+      <article class="tier-card reveal-card" aria-labelledby="tier-elite">
+        <span class="eyebrow gold">Bespoke comprehensive mentorship</span>
+        <h3 class="tier-name" id="tier-elite">Elite</h3>
+        <div class="tier-price"><b class="tier-word">Application only</b></div>
+        <p class="tier-fits">Fits · Any starting point · Bespoke development</p>
+        <p class="tier-sum">The most comprehensive Stoic Spartan mentorship pathway, built around the individual rather than a predetermined starting level.</p>
+        <ul class="tier-list">
+          <li>High-touch 1-to-1 mentorship</li>
+          <li>Complete trading-system development or refinement</li>
+          <li>Includes Stoic Spartan Live while active</li>
+        </ul>
+        <a class="btn btn-gold mag" href="https://stoicspartan.uk/apply/?pathway=elite">Apply for Elite</a>
+      </article>
+    </div>
+
+    <div class="process-strip z2 reveal">
+      <div class="ps-step"><span class="num">STEP 01</span><strong>Submit Your Application</strong><p>Tell Mark where you are in your trading, what you are working through and which pathway interests you.</p></div>
+      <div class="ps-step"><span class="num">STEP 02</span><strong>Complimentary 20-Min Discovery Call (By Invitation)</strong><p>Mark personally reviews every application. Suitable applicants are invited to a free 20-minute discovery call to discuss fit and next steps.</p></div>
+    </div>
+
+    <h3 class="sub-h3 z2 reveal">Prefer a focused programme or group access?</h3>
+    <div class="doors-grid z2">
+      <article class="door-card reveal-card">
+        <span class="eyebrow gold">Focused one-off review</span>
+        <h4><a href="https://stoicspartan.uk/mentorship/diagnostic/">Performance Diagnostic</a></h4>
+        <div class="door-price">$400 <small>USD one-time</small></div>
+        <p>Find the real constraint. Leave with priorities, rules and an actionable development plan.</p>
+        <p class="live-note">✓ 30 days of Live included</p>
+        <div class="door-cta">
+          <a class="inline-link" href="https://stoicspartan.uk/mentorship/diagnostic/">See details →</a>
+          <a class="quiet-link" href="https://stoicspartan.uk/apply/?pathway=diagnostic">Enquire via application →</a>
+        </div>
+      </article>
+
+      <article class="door-card reveal-card">
+        <span class="eyebrow gold">Four-week private intensive</span>
+        <h4><a href="https://stoicspartan.uk/mentorship/masterclass/">Technical Analysis Masterclass</a></h4>
+        <div class="door-price">$600 <small>USD one-time</small></div>
+        <p>Develop chart reading, market context, strategy and a technical framework you understand.</p>
+        <p class="live-note">✓ Live included for all 4 weeks</p>
+        <div class="door-cta">
+          <a class="inline-link" href="https://stoicspartan.uk/mentorship/masterclass/">See details →</a>
+          <a class="quiet-link" href="https://stoicspartan.uk/apply/?pathway=masterclass">Enquire via application →</a>
+        </div>
+      </article>
+
+      <article class="door-card reveal-card">
+        <span class="eyebrow gold">Group access</span>
+        <h4><a href="https://stoicspartan.uk/live/">Stoic Spartan Live</a></h4>
+        <div class="door-price">$99 <small>USD / month</small></div>
+        <p>Learn, analyse and develop inside the live Stoic Spartan environment. Not a signal room.</p>
+        <div class="door-cta">
+          <a class="inline-link" href="https://stoicspartan.uk/live/">See details →</a>
+          <a class="quiet-link" href="https://stoicspartan.uk/apply/?pathway=live">Enquire via application →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMY RESOURCES (all real free resources from live homepage) -->
+<section class="sec sec-iron academy" id="academy">
+  <div class="wrap">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">Not ready yet? Start with the Academy</p>
+      <h2 class="display h2 split">Knowledge built for <em>application.</em></h2>
+      <p class="lede reveal">Stoic Spartan Academy: practical resources and checklists designed to be used — not simply consumed.</p>
+    </div>
+    <div class="res z2">
+      <div class="res-card res-card-guide reveal-card">
+        <span class="cover"><img src="assets/img/guide-cover-thumb.webp?v=19" alt="Cover of the free guide Fear, Market Psychology and the Trader’s Mindset" width="360" height="509" loading="lazy"></span>
+        <span class="res-k">Free Academy guide · 9 pages</span>
+        <span class="res-t">Fear, Market Psychology &amp; The Trader’s Mindset</span>
+        <span class="res-d">Explore market sentiment, probability, position sizing and the discipline of executing a defined trading process despite uncertainty.</span>
+        <span class="res-actions">
+          <a class="res-go" href="/assets/guide/stoic-spartan-fear-market-psychology-guide.pdf" target="_blank" rel="noopener">Read the guide (PDF) ↗</a>
+          <a class="res-dl" href="/assets/guide/stoic-spartan-fear-market-psychology-guide.pdf" download="stoic-spartan-fear-market-psychology-guide.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        </span>
+      </div>
+      <a class="res-card reveal-card" href="https://stoicspartan.uk/academy/#dopamine-checklist">
+        <span class="cover"><img src="assets/img/dopamine-checklist-thumb.webp?v=19" alt="The Dopamine Trigger Avoidance Checklist" width="360" height="509" loading="lazy"></span>
+        <span class="res-k">Free resource · 1-page checklist</span>
+        <span class="res-t">The Dopamine Trigger Avoidance Checklist</span>
+        <span class="res-d">A pre-session discipline checklist to break the dopamine loop and protect execution.</span>
+        <span class="res-go">Open the checklist →</span>
+      </a>
+      <a class="res-card reveal-card" href="https://stoicspartan.uk/academy/#sunday-reset">
+        <span class="cover"><img src="assets/img/weekly-ritual-pack-thumb.webp?v=19" alt="Cover of the Stoic Spartan Weekly Ritual Pack" width="360" height="509" loading="lazy"></span>
+        <span class="res-k">Free resource · 9 pages</span>
+        <span class="res-t">The Weekly Ritual Pack</span>
+        <span class="res-d">A weekly ritual to complete every Sunday evening: reset your desk and charts, clear the emotional debris of the week, refine your rules and plan your scenarios.</span>
+        <span class="res-go">Read the pack →</span>
+      </a>
+    </div>
+    <p class="fine z2 reveal"><a href="https://stoicspartan.uk/academy/">Explore the Academy →</a></p>
+  </div>
+</section>
+
+<!-- FAQ (all 4 real FAQs verbatim from live homepage) -->
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <div class="sec-head z2">
+      <p class="eyebrow gold reveal">FAQ</p>
+      <h2 class="display h2 split">What you should know before <em>joining or applying.</em></h2>
+    </div>
+    <div class="faq-list z2 reveal">
+      <details>
+        <summary>Do you provide trading signals?</summary>
+        <p>No. Stoic Spartan is not a signal service and does not issue trade alerts or tell members what they should buy or sell. During Stoic Spartan Live, Mark may analyse markets and trade his own account in real time, explaining the market context, strategy, risk and decision-making behind what he is doing. Members make their own independent trading decisions. Any trading shown during a live session is educational and should not be treated as a recommendation or instruction to copy a trade. Trading involves substantial risk.</p>
+      </details>
+      <details>
+        <summary>What is the difference between Stoic Spartan Live, Core, Pro and Elite?</summary>
+        <p>Stoic Spartan Live is the group-access doorway into the Stoic Spartan environment. Core is the entry point into private mentorship, adding personal 1-to-1 development across Technical Analysis, Risk Management and Trading Psychology alongside ongoing direct support. Pro is a more intensive private mentorship pathway, with weekly live 1-to-1 sessions, closer ongoing contact and deeper individual analysis and accountability. Elite is the most comprehensive and bespoke Stoic Spartan mentorship pathway. It is not reserved for advanced traders: the programme begins at the individual's current level and is built around the areas that will create the greatest progression — from Technical Analysis and strategy development to execution, Trading Psychology, Risk Management, processes and funded-trader development. Core, Pro and Elite all include the complete Stoic Spartan Live membership while mentorship is active.</p>
+      </details>
+      <details>
+        <summary>What markets are covered?</summary>
+        <p>The principles apply across futures, indices, NASDAQ, S&amp;P 500, gold, silver, forex and crypto, including Micro Nasdaq, Micro S&amp;P 500, Micro Gold and Micro Silver futures. The exact technical focus can be adapted to the trader and instrument.</p>
+      </details>
+      <details>
+        <summary>Are profits, funding or payouts guaranteed?</summary>
+        <p>No. Trading involves substantial risk. Coaching can improve process, knowledge, decision-making and discipline, but no legitimate programme can guarantee a trading outcome.</p>
+      </details>
+    </div>
+    <p class="fine z2 reveal"><a href="https://stoicspartan.uk/faq/">View All Frequently Asked Questions →</a></p>
+  </div>
+</section>
+
+<!-- YOUR NEXT STAGE: FINAL CTA (Application-First Journey) -->
+<section class="sec call" id="next-stage">
+  <div class="wrap call-inner z2">
+    <p class="pull-top reveal">“When the student is ready, the teacher appears.”</p>
+    <p class="eyebrow gold reveal">Your Next Stage</p>
+    <h2 class="display h1 split">Become The Trader You Say You Want To <em>Become.</em></h2>
+    <p class="lede reveal">Perhaps another indicator or another video is no longer enough. If the next stage requires structure, accountability, expertise and someone capable of identifying what you cannot yet see in yourself, Stoic Spartan is ready to meet you there.</p>
+    <p class="final-mark-line reveal">“The market can do what it wants. We need to do what we planned to do.”</p>
+    <p class="pull2 reveal">Master Yourself. Master The Market.</p>
+    <div class="cta-row center reveal">
+      <a class="btn btn-gold mag" href="https://stoicspartan.uk/apply/">Apply for Mentorship</a>
+    </div>
+    <p class="call-journey reveal">Submit your application first. Suitable applicants are invited to a <strong>complimentary 20-minute discovery call</strong> after Mark reviews your application.</p>
+    <p class="risk-line reveal">Education and coaching, not a guarantee of profitability, funding or payouts. Trading involves substantial risk.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER: 100% clear of the scroll ribbon; Stoic Spartan emblem and wordmark completely unobstructed -->
+<footer class="site-footer" id="foot">
+  <div class="wrap">
+    <div class="foot-lockup">
+      <img class="foot-logo-full foot-lockup-img" src="assets/img/logo-lockup-clean.webp?v=19" alt="Stoic Spartan — Mindset &amp; Market Mastery" width="960" height="326" loading="lazy">
+    </div>
+
+    <div class="foot-cols">
+      <div>
+        <a class="foot-brand" href="#hero"><img src="assets/img/logo-emblem.webp?v=19" alt="" width="34" height="34" loading="lazy"><span><svg class="wordmark-svg foot-wm-svg" viewBox="0 0 226 26" width="176" height="20" role="img" aria-label="Stoic Spartan" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wmfm" x1="0" y1="0" x2="0.16" y2="1"><stop offset="0%" stop-color="#FFFDF7"/><stop offset="22%" stop-color="#ECE2D0"/><stop offset="47%" stop-color="#8B8071"/><stop offset="67%" stop-color="#E6DCC9"/><stop offset="86%" stop-color="#ABA08E"/><stop offset="100%" stop-color="#6F6659"/></linearGradient><linearGradient id="wmfs" gradientUnits="userSpaceOnUse" x1="-90" y1="0" x2="-10" y2="26"><stop offset="0%" stop-color="#FFFDF7" stop-opacity="0"/><stop offset="44%" stop-color="#FFF8E6" stop-opacity="0.88"/><stop offset="56%" stop-color="#F5D998" stop-opacity="0.65"/><stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0; 340 0; 340 0" keyTimes="0; 0.36; 1" dur="4.6s" repeatCount="indefinite"/></linearGradient></defs><text x="0" y="21.5" font-family="'Cormorant Garamond', Georgia, serif" font-size="23.5" font-weight="700" letter-spacing="2.1" fill="#040403">STOIC SPARTAN</text><text x="0" y="20.4" font-family="'Cormorant Garamond', Georgia, serif" font-size="23.5" font-weight="700" letter-spacing="2.1" fill="url(#wmfm)">STOIC SPARTAN</text><text class="wm-sheen" x="0" y="20.4" font-family="'Cormorant Garamond', Georgia, serif" font-size="23.5" font-weight="700" letter-spacing="2.1" fill="url(#wmfs)">STOIC SPARTAN</text></svg><small>Mindset &amp; Market Mastery</small></span></a>
+        <p class="foot-tag">Most trading educators teach charts. Few understand people. Stoic Spartan does both.</p>
+        <p class="foot-mail"><a href="mailto:contact@stoicspartan.uk">contact@stoicspartan.uk</a></p>
+        <nav class="foot-social" aria-label="Stoic Spartan social channels">
+          <strong>Connect with Stoic Spartan</strong>
+          <a href="https://t.me/+S4cW6xROG1tlNzI0" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.youtube.com/@stoicspartantrading" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://x.com/StoicSpartanUK" target="_blank" rel="noopener noreferrer">X · @StoicSpartanUK</a>
+          <a href="https://www.instagram.com/stoicspartanuk/" target="_blank" rel="noopener noreferrer">Instagram · @stoicspartanuk</a>
+        </nav>
+      </div>
+      <div>
+        <p class="foot-h">Work with Mark</p>
+        <a href="https://stoicspartan.uk/mentorship/">Mentorship</a>
+        <a href="https://stoicspartan.uk/mentorship/diagnostic/">Performance Diagnostic</a>
+        <a href="https://stoicspartan.uk/mentorship/masterclass/">TA Masterclass</a>
+        <a href="https://stoicspartan.uk/live/">Stoic Spartan Live</a>
+        <a href="https://stoicspartan.uk/apply/">Apply</a>
+      </div>
+      <div>
+        <p class="foot-h">Explore</p>
+        <a href="https://stoicspartan.uk/method/">Method</a>
+        <a href="https://stoicspartan.uk/performance-lab/">Performance Lab</a>
+        <a href="https://stoicspartan.uk/academy/">Academy</a>
+        <a href="https://stoicspartan.uk/academy/#market-psychology-guide">Free guide</a>
+        <a href="https://stoicspartan.uk/stories/">Trader Stories</a>
+        <a href="https://stoicspartan.uk/about/#ecosystem">More Than Trading</a>
+      </div>
+      <div>
+        <p class="foot-h">About</p>
+        <a href="https://stoicspartan.uk/about/#mark">Meet Mark</a>
+        <a href="https://stoicspartan.uk/spartan-story/">The Spartan Story</a>
+        <a href="https://stoicspartan.uk/faq/">FAQ</a>
+        <a href="https://stoicspartan.uk/contact/">Contact Us</a>
+        <a href="https://stoicspartan.uk/risk-disclosure/">Risk disclosure</a>
+        <a href="https://stoicspartan.uk/privacy/">Privacy</a>
+        <a href="https://stoicspartan.uk/terms/">Terms</a>
+      </div>
+    </div>
+
+    <div class="legal">
       <p><b>Risk disclaimer:</b> Trading and investing involve substantial risk and are not suitable for everyone. Stoic Spartan provides education, coaching and trader-performance development and does not provide personalised financial or investment advice. Past performance, funded-account results and individual outcomes do not guarantee future results.</p>
-      <div class="sources" id="sources"><p><b>Research references:</b> 1. Chague, De-Losso &amp; Giovannetti, <i>Day Trading for a Living?</i> — study reporting that 97% of individuals who persisted for more than 300 days lost money. 2. European Securities and Markets Authority (ESMA) — analyses across EU jurisdictions reported that 74–89% of retail CFD accounts typically lose money.</p></div>
-      <div class="bottom"><span>© Stoic Spartan. All rights reserved.</span><span>Prices in USD</span><a class="link" href="#main">Back to top ↑</a></div>
+      <p><b>Research references:</b> 1. Chague, De-Losso &amp; Giovannetti, <i>Day Trading for a Living?</i> — study reporting that 97% of individuals who persisted for more than 300 days lost money. 2. European Securities and Markets Authority (ESMA) — analyses across EU jurisdictions reported that 74–89% of retail CFD accounts typically lose money.</p>
+      <div class="legal-bottom">
+        <span>© Stoic Spartan. All rights reserved.</span>
+        <span>Prices in USD</span>
+        <a href="#main">Back to top ↑</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js" defer></script>
+
+<script src="assets/js/gsap.min.js?v=19"></script>
+<script src="assets/js/ScrollTrigger.min.js?v=19"></script>
+<script src="assets/js/lenis.min.js?v=19"></script>
+<script src="assets/js/ribbon.js?v=19"></script>
+<script src="assets/js/candles.js?v=19"></script>
+<script src="assets/js/neurons.js?v=19"></script>
+<script src="assets/js/fx.js?v=19"></script>
+<script type="module" src="assets/js/brain.js?v=19"></script>
+<script src="assets/js/main.js?v=19"></script>
+<script src="assets/js/menu.js?v=19"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb44ca16b25742c7a36f33e56906f52f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
