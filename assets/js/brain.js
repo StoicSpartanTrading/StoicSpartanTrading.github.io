@@ -59,52 +59,73 @@ function buildGraph(pos,n,K,rad){
 function glowTex(){ const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'); const gr=g.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,'rgba(255,214,140,0.55)'); gr.addColorStop(0.35,'rgba(212,168,90,0.18)'); gr.addColorStop(1,'rgba(212,168,90,0)'); g.fillStyle=gr; g.fillRect(0,0,256,256); const t=new THREE.CanvasTexture(c); return t; }
 
 const K=6;
+function webglAvailable(){
+  try{
+    const c=document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl')||c.getContext('webgl2')));
+  }catch(e){ return false; }
+}
+B.supported=webglAvailable();
+B.failed=false;
 B.init=function(cv){
   if(inited) return; inited=true; canvas=cv; mobile=innerWidth<860;
-  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1, mobile?1.25:1.5));
-  renderer.setClearColor(0x000000,0);
-  scene=new THREE.Scene(); camera=new THREE.PerspectiveCamera(42,1,0.02,300);
-  N=mobile?7000:16000;
-  const g=genBrain(N); nbr=buildGraph(g.pos,N,K,mobile?0.16:0.12);
-  geo=new THREE.BufferGeometry();
-  geo.setAttribute('position',new THREE.BufferAttribute(g.pos,3));
-  geo.setAttribute('aB',new THREE.BufferAttribute(g.bright,1));
-  geo.setAttribute('aRnd',new THREE.BufferAttribute(g.rnd,1));
-  act=new Float32Array(N); hue=new Float32Array(N);
-  geo.setAttribute('aAct',new THREE.BufferAttribute(act,1).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('aHue',new THREE.BufferAttribute(hue,1).setUsage(THREE.DynamicDrawUsage));
-  const mat=new THREE.ShaderMaterial({
-    uniforms:{uTime:{value:0},uPix:{value:renderer.getPixelRatio()},uSize:{value:mobile?46:40},uFade:{value:1}},
-    vertexShader:`attribute float aB,aRnd,aAct,aHue; uniform float uTime,uPix,uSize; varying float vB,vAct,vHue,vNear;
-      void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); float tw=0.72+0.28*sin(uTime*1.6+aRnd*40.);
-        vB=aB*tw; vAct=aAct; vHue=aHue; float d=-mv.z; vNear=smoothstep(0.15,1.4,d);
-        gl_PointSize=uSize*uPix*(0.45+aB*0.55+aAct*1.5)/max(d,0.2); gl_Position=projectionMatrix*mv; }`,
-    fragmentShader:`uniform float uFade; varying float vB,vAct,vHue,vNear;
-      void main(){ vec2 c=gl_PointCoord-0.5; float d=length(c); float a=smoothstep(0.5,0.0,d); a*=a;
-        vec3 gold=vec3(0.83,0.64,0.32); vec3 hot=mix(vec3(1.0,0.9,0.62),vec3(0.5,0.78,1.0),vHue);
-        float k=clamp(vAct,0.,1.); vec3 col=mix(gold*(0.45+0.75*vB),hot*1.25,k);
-        float al=a*(0.16+0.55*vB+k*0.85)*uFade*vNear; gl_FragColor=vec4(col,al); }`,
-    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
-  points=new THREE.Points(geo,mat);
-  // filaments
-  const segs=[]; for(let i=0;i<N;i+=mobile?3:2){ const j=nbr[i*K+1+(i%3)]; if(j>=0){ segs.push(g.pos[i*3],g.pos[i*3+1],g.pos[i*3+2],g.pos[j*3],g.pos[j*3+1],g.pos[j*3+2]); } }
-  const lg=new THREE.BufferGeometry(); lg.setAttribute('position',new THREE.Float32BufferAttribute(segs,3));
-  lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xC8933F,transparent:true,opacity:0.10,blending:THREE.AdditiveBlending,depthWrite:false}));
-  const brain=new THREE.Group(); brain.add(points); brain.add(lines); brain.name='brain';
-  glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0.9}));
-  glow.scale.set(9,9,1); brain.add(glow);
-  scene.add(brain);
-  // deep-space field
-  const FN=mobile?900:2200, fp=new Float32Array(FN*3); for(let i=0;i<FN;i++){ fp[i*3]=rand(-30,30); fp[i*3+1]=rand(-20,20); fp[i*3+2]=rand(-60,45); }
-  const fg=new THREE.BufferGeometry(); fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
-  field=new THREE.Points(fg,new THREE.PointsMaterial({color:0xE6C88E,size:mobile?0.09:0.07,transparent:true,opacity:0.55,blending:THREE.AdditiveBlending,depthWrite:false}));
-  scene.add(field);
-  addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-0.5; my=e.clientY/innerHeight-0.5; },{passive:true});
-  B.resize(); B.ready=true;
+  if(!B.supported){ B.failed=true; B.ready=false; window.dispatchEvent(new Event('brain-ready')); return; }
+  try{
+    renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'});
+    if(!renderer || !renderer.getContext()) throw new Error('WebGL context unavailable');
+  }catch(e){
+    B.failed=true; B.ready=false; renderer=null;
+    window.dispatchEvent(new Event('brain-ready'));
+    return;
+  }
+  try{
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1, mobile?1.25:1.5));
+    renderer.setClearColor(0x000000,0);
+    scene=new THREE.Scene(); camera=new THREE.PerspectiveCamera(42,1,0.02,300);
+    N=mobile?7000:16000;
+    const g=genBrain(N); nbr=buildGraph(g.pos,N,K,mobile?0.16:0.12);
+    geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(g.pos,3));
+    geo.setAttribute('aB',new THREE.BufferAttribute(g.bright,1));
+    geo.setAttribute('aRnd',new THREE.BufferAttribute(g.rnd,1));
+    act=new Float32Array(N); hue=new Float32Array(N);
+    geo.setAttribute('aAct',new THREE.BufferAttribute(act,1).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aHue',new THREE.BufferAttribute(hue,1).setUsage(THREE.DynamicDrawUsage));
+    const mat=new THREE.ShaderMaterial({
+      uniforms:{uTime:{value:0},uPix:{value:renderer.getPixelRatio()},uSize:{value:mobile?46:40},uFade:{value:1}},
+      vertexShader:`attribute float aB,aRnd,aAct,aHue; uniform float uTime,uPix,uSize; varying float vB,vAct,vHue,vNear;
+        void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); float tw=0.72+0.28*sin(uTime*1.6+aRnd*40.);
+          vB=aB*tw; vAct=aAct; vHue=aHue; float d=-mv.z; vNear=smoothstep(0.15,1.4,d);
+          gl_PointSize=uSize*uPix*(0.45+aB*0.55+aAct*1.5)/max(d,0.2); gl_Position=projectionMatrix*mv; }`,
+      fragmentShader:`uniform float uFade; varying float vB,vAct,vHue,vNear;
+        void main(){ vec2 c=gl_PointCoord-0.5; float d=length(c); float a=smoothstep(0.5,0.0,d); a*=a;
+          vec3 gold=vec3(0.83,0.64,0.32); vec3 hot=mix(vec3(1.0,0.9,0.62),vec3(0.5,0.78,1.0),vHue);
+          float k=clamp(vAct,0.,1.); vec3 col=mix(gold*(0.45+0.75*vB),hot*1.25,k);
+          float al=a*(0.16+0.55*vB+k*0.85)*uFade*vNear; gl_FragColor=vec4(col,al); }`,
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+    points=new THREE.Points(geo,mat);
+    // filaments
+    const segs=[]; for(let i=0;i<N;i+=mobile?3:2){ const j=nbr[i*K+1+(i%3)]; if(j>=0){ segs.push(g.pos[i*3],g.pos[i*3+1],g.pos[i*3+2],g.pos[j*3],g.pos[j*3+1],g.pos[j*3+2]); } }
+    const lg=new THREE.BufferGeometry(); lg.setAttribute('position',new THREE.Float32BufferAttribute(segs,3));
+    lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xC8933F,transparent:true,opacity:0.10,blending:THREE.AdditiveBlending,depthWrite:false}));
+    const brain=new THREE.Group(); brain.add(points); brain.add(lines); brain.name='brain';
+    glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0.9}));
+    glow.scale.set(9,9,1); brain.add(glow);
+    scene.add(brain);
+    // deep-space field
+    const FN=mobile?900:2200, fp=new Float32Array(FN*3); for(let i=0;i<FN;i++){ fp[i*3]=rand(-30,30); fp[i*3+1]=rand(-20,20); fp[i*3+2]=rand(-60,45); }
+    const fg=new THREE.BufferGeometry(); fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
+    field=new THREE.Points(fg,new THREE.PointsMaterial({color:0xE6C88E,size:mobile?0.09:0.07,transparent:true,opacity:0.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+    scene.add(field);
+    addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-0.5; my=e.clientY/innerHeight-0.5; },{passive:true});
+    B.resize(); B.ready=true;
+  }catch(e){
+    B.failed=true; B.ready=false; renderer=null;
+    window.dispatchEvent(new Event('brain-ready'));
+  }
 };
 B.resize=function(){ if(!renderer) return; const w=canvas.clientWidth||innerWidth, h=canvas.clientHeight||innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); };
-B.setProgress=function(v){ q=v; };
+B.setProgress=function(v){ if(!B.ready) return; q=v; };
 const ss=(a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
 const lerp=(a,b,t)=>a+(b-a)*t;
 function step(dt,t){
@@ -143,9 +164,9 @@ function step(dt,t){
   pulses=keep;
   geo.attributes.aAct.needsUpdate=true; geo.attributes.aHue.needsUpdate=true;
 }
-function loop(t){ if(!running) return; const dt=Math.min(0.05,(t-last)/1000||0.016); last=t; step(dt,t); renderer.render(scene,camera); requestAnimationFrame(loop); }
-B.start=function(){ if(running||!inited) return; running=true; last=performance.now(); requestAnimationFrame(loop); };
+function loop(t){ if(!running||!renderer) return; const dt=Math.min(0.05,(t-last)/1000||0.016); last=t; step(dt,t); renderer.render(scene,camera); requestAnimationFrame(loop); }
+B.start=function(){ if(running||!inited||!B.ready) return; running=true; last=performance.now(); requestAnimationFrame(loop); };
 B.stop=function(){ running=false; };
-B.renderStatic=function(v){ q=v; for(let i=0;i<40;i++) step(0.03,i*30); renderer.render(scene,camera); };
+B.renderStatic=function(v){ if(!renderer||!B.ready) return; q=v; for(let i=0;i<40;i++) step(0.03,i*30); renderer.render(scene,camera); };
 window.Brain=B;
 window.dispatchEvent(new Event('brain-ready'));
