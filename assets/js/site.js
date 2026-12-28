@@ -114,8 +114,9 @@
     btns[0].setAttribute("aria-label","Previous quote"); btns[btns.length-1].setAttribute("aria-label","Next quote");
     btns[0].addEventListener("click",function(){ show(i-1); play(); });
     btns[btns.length-1].addEventListener("click",function(){ show(i+1); play(); });
-    btns[1].addEventListener("click",function(){ paused=!paused; btns[1].textContent=paused?"Play":"Pause"; play(); });
-    if(paused) btns[1].textContent="Play";
+    function syncPauseBtn(){ btns[1].textContent=paused?"Play":"Pause"; btns[1].setAttribute("aria-label", paused?"Play quote rotation":"Pause quote rotation"); }
+    btns[1].addEventListener("click",function(){ paused=!paused; syncPauseBtn(); play(); });
+    syncPauseBtn();
   }
   root.addEventListener("mouseenter",function(){ clearInterval(timer); }); root.addEventListener("mouseleave",play);
   show(0); play();

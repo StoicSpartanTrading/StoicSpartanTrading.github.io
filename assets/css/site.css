@@ -312,6 +312,16 @@ ul,ol{margin:0;padding:0}
 .helper .panel .rec a:first-child{border-color:var(--gold);color:var(--pale-gold)}
 .helper .panel .rec a:hover{border-color:var(--gold)}
 @media (max-width:760px){.helper{grid-template-columns:1fr}.helper .tabs{display:grid;grid-template-columns:1fr 1fr}.helper .tabs button b{font-size:24px}}
+@media (max-width:360px){
+  .helper,.helper .tabs,.helper .panel{min-width:0}
+  .helper .tabs{grid-template-columns:minmax(0,1fr)}
+  .helper .tabs button{min-width:0;width:100%}
+  .site-header .bar{gap:8px}
+  .site-header .wrap{padding-left:10px;padding-right:10px}
+  .header-cta{gap:6px;min-width:0}
+  .header-cta .btn{padding:10px 8px;font-size:12.5px;min-width:0}
+  .menu-toggle{width:40px;height:40px;flex-shrink:0}
+}
 
 /* Testimonials */
 .proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,48px);margin-top:44px}

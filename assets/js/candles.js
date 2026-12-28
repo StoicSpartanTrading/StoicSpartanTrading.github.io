@@ -313,7 +313,7 @@
     }
     if(liveTag){
       ctx.font='600 10px "IBM Plex Mono", monospace';
-      const tw=ctx.measureText('LIVE').width;
+      const tw=ctx.measureText('DEMO').width;
       const tagW=Math.ceil(tw+14), tagH=18;
       let tx=liveTag.x, ty=liveTag.y-tagH/2;
       if(tx+tagW>W-8) tx=W-8-tagW;
@@ -323,7 +323,7 @@
       ctx.fillStyle='rgba(212,168,90,0.96)';
       roundRect(tx,ty,tagW,tagH,4); ctx.fill();
       ctx.fillStyle='#090806';
-      ctx.fillText('LIVE', tx+(tagW-tw)/2, ty+tagH/2+3.5);
+      ctx.fillText('DEMO', tx+(tagW-tw)/2, ty+tagH/2+3.5);
     }
     // flow chips synced with progress
     const stepIdx = Math.min(flowEls.length, Math.floor(prog*flowEls.length*1.08+0.35));

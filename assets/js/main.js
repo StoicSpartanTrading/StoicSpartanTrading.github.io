@@ -1,5 +1,12 @@
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hasWebGL(){
+    try{
+      const c=document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl')||c.getContext('webgl2')));
+    }catch(e){ return false; }
+  }
+  const webglOK = hasWebGL();
   const mobile = () => innerWidth < 860;
   const isTouch = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
   let lockedW = innerWidth, lockedH = innerHeight;
@@ -150,25 +157,52 @@
     codeEl.style.setProperty('--cb',ss(C_START-0.005,C_START+0.03,q));
   }
 
-  function initBrain(){ if(window.Brain && !Brain.ready){ Brain.init(brainCv); Brain.setProgress(Math.min(1,chap(mindQ)/0.682)); } }
+  function initBrain(){ if(window.Brain && !Brain.ready && !Brain.failed){ Brain.init(brainCv); if(Brain.ready) Brain.setProgress(Math.min(1,chap(mindQ)/0.682)); } }
+  const brainFallback=$('#brainFallback');
+  function showMindFallback(){
+    document.documentElement.classList.add('mind-fallback');
+    if(brainFallback){ brainFallback.hidden=false; }
+    if(brainCv) brainCv.style.opacity=0;
+    if(neurCv) neurCv.style.opacity=0;
+    if(window.__mindST){ window.__mindST.kill(); window.__mindST=null; }
+    codeLines.forEach(el=>{el.style.opacity=1;el.style.transform='none';el.style.filter='none';});
+    if(codeEl) codeEl.style.setProperty('--cb',1);
+    if(mindIntro) mindIntro.style.opacity=1;
+    if(note) note.style.opacity=1;
+    chapters.forEach(c=>{ c.el.style.opacity=1; c.el.style.visibility='visible'; c.el.style.transform='none'; if(c.head){ c.head.style.opacity=1; c.head.style.transform='none'; } c.lines.forEach(li=>{li.style.opacity=1;li.style.visibility='visible';li.style.transform='none';li.style.filter='none';}); });
+    ScrollTrigger.refresh();
+  }
+  function mindNeedsFallback(){ return !webglOK || (window.Brain && (Brain.failed || Brain.supported===false)); }
 
-  if(reduce){
-    Candles.setStatic(true); Neurons.setStatic(true);
-    $$('.flow li').forEach(l=>l.classList.add('on'));
-    const go=()=>{ initBrain(); Brain.renderStatic(0.3); };
+  if(reduce || !webglOK){
+    if(reduce){
+      Candles.setStatic(true); Neurons.setStatic(true);
+      $$('.flow li').forEach(l=>l.classList.add('on'));
+    }
+    const go=()=>{
+      initBrain();
+      if(mindNeedsFallback() || !window.Brain || !Brain.ready){ showMindFallback(); }
+      else { Brain.renderStatic(0.3); brainCv.style.opacity=0.6; }
+    };
     if(window.Brain) go(); else addEventListener('brain-ready',go,{once:true});
-    codeLines.forEach(el=>{el.style.opacity=1;el.style.transform='none';el.style.filter='none';}); codeEl.style.setProperty('--cb',1); mindIntro.style.opacity=1; neurCv.style.opacity=0; brainCv.style.opacity=0.6; note.style.opacity=1;
+    codeLines.forEach(el=>{el.style.opacity=1;el.style.transform='none';el.style.filter='none';}); codeEl.style.setProperty('--cb',1); mindIntro.style.opacity=1; neurCv.style.opacity=0; note.style.opacity=1;
     chapters.forEach(c=>{ c.el.style.opacity=1; c.el.style.visibility='visible'; c.lines.forEach(li=>{li.style.opacity=1;li.style.transform='none';li.style.filter='none';}); });
+    if(!webglOK) showMindFallback();
+    if(!reduce){
+      ScrollTrigger.create({trigger:'#edge',start:'top top',end:()=>'+='+(mobile()?1700:2600),pin:true,scrub:true,anticipatePin:isTouch?0:1,onUpdate:s=>Candles.setProgress(s.progress)});
+      ScrollTrigger.create({trigger:'#edge-wrap',start:'top bottom',end:'bottom top',onToggle:s=>s.isActive?Candles.start():Candles.stop()});
+      ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',onToggle:s=>Fx.setHeroVisible(s.isActive)});
+    }
   } else {
     ScrollTrigger.create({trigger:'#edge',start:'top top',end:()=>'+='+(mobile()?1700:2600),pin:true,scrub:true,anticipatePin:isTouch?0:1,onUpdate:s=>Candles.setProgress(s.progress)});
     ScrollTrigger.create({trigger:'#edge-wrap',start:'top bottom',end:'bottom top',onToggle:s=>s.isActive?Candles.start():Candles.stop()});
     window.__mindST=ScrollTrigger.create({trigger:'#mind',start:'top top',end:()=>'+='+Math.round(pinH()*(mobile()?PIN_M:PIN_D)),pin:true,scrub:true,anticipatePin:isTouch?0:1,onUpdate:s=>mindScene(s.progress)});
     ScrollTrigger.create({trigger:'#mind-wrap',start:'top bottom+=600',end:'bottom top',onToggle:s=>{
-      if(s.isActive){ const go=()=>{ initBrain(); Brain.start(); }; if(window.Brain) go(); else addEventListener('brain-ready',go,{once:true}); Neurons.start(); }
+      if(s.isActive){ const go=()=>{ initBrain(); if(mindNeedsFallback() || !Brain.ready){ showMindFallback(); return; } Brain.start(); }; if(window.Brain) go(); else addEventListener('brain-ready',go,{once:true}); Neurons.start(); }
       else { window.Brain && Brain.stop(); Neurons.stop(); } }});
     ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',onToggle:s=>Fx.setHeroVisible(s.isActive)});
   }
-  if(!reduce) mindScene(0);
+  if(!reduce && webglOK) mindScene(0);
 
   /* ---------- reveals ---------- */
   if(!reduce){

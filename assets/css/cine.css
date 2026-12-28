@@ -751,6 +751,28 @@ html.menu-open,body.menu-open{overflow:hidden!important}
 @media (max-width:860px){
   .foot-logo-full.foot-lockup-img{width:min(420px,94%)}
 }
+/* Static gold brain fallback when WebGL is unavailable */
+.brain-fallback{display:none}
+html.mind-fallback .mind{height:auto;min-height:0;overflow:hidden;padding:0 0 48px}
+html.mind-fallback .mind #brain,
+html.mind-fallback .mind #neurons{position:absolute!important;width:1px;height:1px;opacity:0!important;pointer-events:none}
+html.mind-fallback .brain-fallback{display:block;position:relative;width:min(380px,74vw);height:auto;margin:88px auto 8px;filter:drop-shadow(0 0 28px rgba(212,168,90,.38))}
+html.mind-fallback .mind-intro{position:relative!important;top:auto;padding-top:12px;margin-top:0}
+html.mind-fallback .spiral{position:relative!important;inset:auto;display:flex;flex-direction:column;gap:44px;padding:40px var(--g) 10px;overflow:visible}
+html.mind-fallback .spiral::before{display:none}
+html.mind-fallback .spiral-ch{position:relative;left:auto;top:auto;inset:auto;transform:none;opacity:1;visibility:visible;margin:0 auto;width:min(1040px,92vw)}
+html.mind-fallback .spiral-ch::before{display:block}
+html.mind-fallback .spiral-head{position:relative;top:auto;left:auto;transform:none;width:auto;max-width:none;opacity:1;display:flex;justify-content:space-between;padding:0 0 12px;margin:0 0 18px;border:0;border-bottom:1px solid rgba(212,168,90,.32);border-radius:0;background:linear-gradient(90deg,rgba(5,4,3,.82),rgba(5,4,3,.62))}
+html.mind-fallback .spiral-lines{position:relative;inset:auto;display:flex;flex-direction:column;gap:6px}
+html.mind-fallback .spiral-lines li,
+html.mind-fallback .spiral-lines li:nth-child(n){position:relative;left:auto;top:auto;width:auto;margin:0!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;text-align:left;font-size:clamp(22px,2.4vw,34px)}
+html.mind-fallback .spiral-lines li.trigger,
+html.mind-fallback .spiral-lines li.trigger:nth-child(n){font-size:clamp(26px,3vw,42px);text-align:center}
+html.mind-fallback .code-wrap{position:relative!important;top:auto;transform:none;margin-top:48px;padding:0 var(--g)}
+html.mind-fallback .code-wrap p{opacity:1}
+html.mind-fallback .mind-note{position:relative!important;bottom:auto;margin-top:26px;opacity:1}
+html.mind-fallback .mind-flash{display:none}
+
 /* v19: footer wordmark hierarchy next to the round emblem */
 .foot-brand .foot-wm-svg{width:212px;margin-bottom:4px}
 .foot-brand small{font-size:.64rem;letter-spacing:.22em;margin-top:4px}
